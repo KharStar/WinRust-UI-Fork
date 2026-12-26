@@ -1,0 +1,9 @@
+# DoodlebookOS cursors converted to Windows .cur by scripts/sync_doodlebook_assets.py
+# file	Windows role	description	sizes (px: hotspot x,y)
+default.cur	Arrow	Normal select	24:2,2 32:3,3 48:4,4 64:6,6
+pointer.cur	Hand	Link select / pointing hand	24:9,2 32:12,3 48:18,4 64:24,6
+text.cur	IBeam	Text select	24:12,12 32:16,16 48:24,24 64:32,32
+ew-resize.cur	SizeWE	Horizontal resize	24:12,12 32:16,16 48:24,24 64:32,32
+ns-resize.cur	SizeNS	Vertical resize	24:12,12 32:16,16 48:24,24 64:32,32
+nwse-resize.cur	SizeNWSE	Diagonal resize 1	24:12,12 32:16,16 48:24,24 64:32,32
+nesw-resize.cur	SizeNESW	Diagonal resize 2	24:12,12 32:16,16 48:24,24 64:32,32
