@@ -166,9 +166,14 @@ pub(super) fn save_colors(c: [u32; 7]) -> io::Result<()> {
 }
 
 
+/// A raised surface (a card, a tile) for a style and palette: pure white on the light style, a step up from the background on the dark ones.
+pub fn card_for(s: Style, p: &Pal) -> u32 {
+    if s == Style::DoodlebookDark { rgb(25, 25, 31) } else if s.light() { rgb(255, 255, 255) } else { mix(p.bg, p.text, 0.06) }
+}
+
 /// A raised surface (a card, a tile): pure white on the light style, a step up from the background on the dark ones.
 pub fn card() -> u32 {
-    if style() == Style::DoodlebookDark { rgb(25, 25, 31) } else if style().light() { rgb(255, 255, 255) } else { mix(pal().bg, pal().text, 0.06) }
+    card_for(style(), pal())
 }
 
 /// Text and glyphs drawn on an accent fill.

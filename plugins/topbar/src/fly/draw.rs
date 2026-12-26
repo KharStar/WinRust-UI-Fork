@@ -282,7 +282,7 @@ fn glass_radius(k: Kind) -> i32 {
 
 #[test]
 fn small_text_on_the_lit_row_is_readable_in_every_style() {
-    use winrust_common::style::{MAC_LIGHT, PALS};
+    use winrust_common::style::{ALL, MAC_LIGHT, PALS, Style, card_for};
     let luminance = |c: u32| {
         let part = |shift: u32| {
             let v = ((c >> shift) & 255) as f32 / 255.0;
@@ -290,8 +290,8 @@ fn small_text_on_the_lit_row_is_readable_in_every_style() {
         };
         0.2126 * part(0) + 0.7152 * part(8) + 0.0722 * part(16)
     };
-    for p in PALS.iter().chain([&MAC_LIGHT]) {
-        let card = if luminance(p.bg) > 0.4 { rgb(255, 255, 255) } else { mix(p.bg, p.text, 0.06) };
+    for (s, p) in ALL.iter().zip(&PALS).chain([(&Style::Mac, &MAC_LIGHT)]) {
+        let card = if *s == Style::Mac { rgb(255, 255, 255) } else { card_for(*s, p) };
         let hovered = mix(mix(card, p.accent, 0.2), p.text, 0.05); // as `paint_menu` draws the current row under the pointer
         let (a, b) = (luminance(lit_dim(p.dim, p.text)), luminance(hovered));
         let contrast = (a.max(b) + 0.05) / (a.min(b) + 0.05);
