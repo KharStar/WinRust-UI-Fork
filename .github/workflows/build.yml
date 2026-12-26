@@ -55,20 +55,12 @@ jobs:
         run: python -X utf8 scripts/check-adr-lines.py
       - name: Build release (all plugins, root installer, ReShell)
         run: powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
-      - name: cargo check --workspace
-        run: |
-          cargo check --workspace --locked
-          cargo check --locked --manifest-path plugins/rust-search/Cargo.toml
       - name: Verify release executables (root + ReShell)
         shell: pwsh
         run: |
           foreach ($exe in 'target/release/plugin-launcher.exe', 'target/release/reshell.exe', 'target/release/topbar.exe') {
             if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Missing release executable: $exe" }
           }
-      - name: Test localized WinTools shortcuts
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-wintools-links.ps1
-      - name: Clippy and tests
-        run: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
       - name: Upload WinRust Doodlebook build
         if: always()
         uses: actions/upload-artifact@v4
@@ -88,3 +80,7 @@ jobs:
             assets/wallpapers/doodlebook-dark.jpg
             assets/cursors/
             assets/themes/doodlebook.txt
+      - name: Test localized WinTools shortcuts
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-wintools-links.ps1
+      - name: Clippy and tests
+        run: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
